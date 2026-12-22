@@ -1,0 +1,7 @@
+# Классический low-level SDK Langfuse — работает с self-hosted Langfuse v3
+# (что и поднимает docker-compose.yml) и с Langfuse Cloud.
+langfuse==2.60.10
+python-dotenv>=1.0,<2
+
+# S3-эмулятор для self-hosted Langfuse вместо MinIO (см. s3-emulator.py).
+moto[server]>=5,<6

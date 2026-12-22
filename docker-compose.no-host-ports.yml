@@ -1,0 +1,16 @@
+# Override для окружений, где host-порты 5432 (Postgres), 6379 (Redis) и 9000
+# (ClickHouse native) уже заняты другим локальным стеком.
+# Внутри compose-сети сервисы общаются по именам (postgres:5432, redis:6379,
+# clickhouse:9000), поэтому проброс этих портов на хост не нужен — оставляем
+# только UI (3000) и worker (3030).
+#
+# Запуск:
+#   docker compose --env-file compose.env \
+#     -f docker-compose.yml -f docker-compose.no-host-ports.yml up -d
+services:
+  clickhouse:
+    ports: !override []
+  redis:
+    ports: !override []
+  postgres:
+    ports: !override []
